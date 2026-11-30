@@ -9,7 +9,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "The terms that govern your access to and use of TradeWithCEO's website, communication channels and crypto-related services.",
   path: "/terms",
-  image: "/hero/phone.png",
 });
 
 const LAST_UPDATED = "October 14, 2026";

@@ -8,7 +8,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Important disclaimers about digital-asset risks, market data, rate locking and the information published on the TradeWithCEO website.",
   path: "/disclaimers",
-  image: "/hero/phone.png",
 });
 
 const LAST_UPDATED = "October 14, 2026";

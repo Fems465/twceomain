@@ -1,58 +1,40 @@
-import type { Metadata } from "next";
-import { ViewTransition } from "react";
-import { Encode_Sans, Ubuntu } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-import { Navbar } from "@/components/landing/navbar";
-import { Footer } from "@/components/landing/footer";
-import { SITE_NAME, SITE_URL } from "@/lib/site-config";
+import { Dock } from "@/components/site/dock";
+import { Footer } from "@/components/site/footer";
+import { IconSprite } from "@/components/site/icons";
+import { Nav } from "@/components/site/nav";
+import { SiteEffects } from "@/components/site/site-effects";
+import { CONTACT, SITE_NAME, SITE_URL, SOCIALS } from "@/lib/site-config";
 
-// Headings, buttons, stats — Figma uses Encode Sans (600/700/800)
-const encodeSans = Encode_Sans({
-  variable: "--font-encode-sans",
+// One family for everything (Clinton, 2026-11-25): rounded like the TWCEO logo, with true tabular figures.
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-// Body copy — Figma uses Ubuntu (400)
-const ubuntu = Ubuntu({
-  variable: "--font-ubuntu",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
-
-const title = "TradeWithCEO | Buy, Sell & Manage Crypto with Human Support";
+const title = "TradeWithCEO | Crypto to Naira. Made simple.";
 const description =
-  "TradeWithCEO makes it simple to buy, sell, and manage BTC, ETH and USDT — rate locked before you send, funds in seconds, real human support.";
+  "Buy and sell BTC, ETH, USDT and 20+ assets for naira. See your rate before you send, get paid in 60 to 120 seconds, and talk to a real person when you need one. On the app and WhatsApp, around the clock.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title,
   description,
-  alternates: {
-    canonical: SITE_URL,
-  },
-  openGraph: {
-    title,
-    description,
-    url: SITE_URL,
-    siteName: SITE_NAME,
-    images: ["/hero/phone.png"],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/hero/phone.png"],
-  },
+  alternates: { canonical: SITE_URL },
+  openGraph: { title, description, url: SITE_URL, siteName: SITE_NAME, type: "website", locale: "en_NG" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-// Organization + WebSite structured data — built entirely from facts already
-// published elsewhere on the site (footer contact info, logo asset), nothing
-// invented. sameAs is omitted since no real social profile URLs exist yet.
+export const viewport: Viewport = {
+  themeColor: "#070811",
+  viewportFit: "cover",
+};
+
+// Organization + WebSite structured data, built only from facts published on the site.
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -62,10 +44,11 @@ const jsonLd = {
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/logotwceo.svg`,
+      sameAs: SOCIALS.map((s) => s.href),
       contactPoint: {
         "@type": "ContactPoint",
-        email: "info@tradewithceo.com",
-        telephone: "+234-905-649-1780",
+        email: CONTACT.email,
+        telephone: CONTACT.phone.replace(/ /g, "-"),
         contactType: "customer support",
       },
     },
@@ -79,22 +62,21 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${encodeSans.variable} ${ubuntu.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <Navbar />
-        {/* Crossfades route content on navigation; styled via .page in globals.css */}
-        <ViewTransition default="page">{children}</ViewTransition>
+    // Light by default (Clinton): the page stays light even when the device is in dark mode.
+    <html lang="en-NG" data-theme="light" className={jakarta.variable}>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <IconSprite />
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Nav />
+        {children}
         <Footer />
+        <Dock />
+        <SiteEffects />
       </body>
     </html>
   );
