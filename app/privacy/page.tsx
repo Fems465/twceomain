@@ -9,7 +9,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "How TradeWithCEO collects, uses, discloses, stores and protects your personal information when you use our website and services.",
   path: "/privacy",
-  image: "/hero/phone.png",
 });
 
 const LAST_UPDATED = "October 14, 2026";

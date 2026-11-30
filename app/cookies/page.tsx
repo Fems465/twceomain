@@ -8,7 +8,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "How TradeWithCEO uses cookies and similar technologies on its website, and how you can manage them.",
   path: "/cookies",
-  image: "/hero/phone.png",
 });
 
 const LAST_UPDATED = "October 14, 2026";
