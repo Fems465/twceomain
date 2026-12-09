@@ -32,7 +32,7 @@ export function Footer() {
               <p>It takes about a minute. Nothing moves until you confirm.</p>
               <div className="ctas">
                 <RateLink className="btn btn--primary btn--lg">Get my rate</RateLink>
-                <WaLink text="Hi TWCEO, I'd like to make an exchange." className="btn btn--glass btn--lg">
+                <WaLink text="Hi TWCEO, I'd like to make an exchange." bot className="btn btn--glass btn--lg">
                   <Icon name="wa" />
                   WhatsApp
                 </WaLink>

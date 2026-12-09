@@ -243,6 +243,7 @@ mark.tbc {
 .hero h1 .l2 { color: #A39DBE; }
 .hero .lede { margin: 22px auto 0; max-width: 34em; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; color: #B3ADCA; }
 .hero .ctas { justify-content: center; margin-top: 34px; }
+.hero__stores { justify-content: center; margin: 16px 0 0; }
 .hero__proof { justify-content: center; margin-top: 28px; font-size: 14px; }
 .hero__proof .stack img { width: 30px; height: 30px; margin-left: -8px; }
 .hero__proof .stack img:first-child { margin-left: 0; }
@@ -994,7 +995,7 @@ img.coin { width: 36px; height: 36px; flex: none; border-radius: 50%; }
   .tabs button { flex-direction: column; gap: 6px; padding: 10px 6px; border-radius: 14px; font-size: 12.5px; line-height: 1.2; text-align: center; }
   .phones { height: 480px; }
   .mphone { width: 205px; opacity: calc(1 - var(--ao)); }
-  .rates__table th:nth-child(4), .rates__table td:nth-child(4) { display: none; }
+  .rates__table th:nth-child(n+4), .rates__table td:nth-child(n+4) { display: none; }
   .rates__table th, .rates__table td { padding: 12px 14px; }
   .feat__copy { min-height: 280px; }
   .reviews__head .btn { display: none; }

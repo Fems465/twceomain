@@ -2,19 +2,24 @@ import Link from "next/link";
 
 import { waLink } from "@/lib/site-config";
 
-/** Opens a WhatsApp chat with the desk, first message pre-typed. */
+/**
+ * Opens a WhatsApp chat, first message pre-typed: the support desk by default,
+ * or the trading bot with `bot` (for buy/sell links).
+ */
 export function WaLink({
   text,
+  bot = false,
   className,
   children,
   ...rest
 }: {
   text: string;
+  bot?: boolean;
   className?: string;
   children: React.ReactNode;
 } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "target" | "rel">) {
   return (
-    <a className={className} href={waLink(text)} target="_blank" rel="noopener" {...rest}>
+    <a className={className} href={waLink(text, bot ? "bot" : "support")} target="_blank" rel="noopener" {...rest}>
       {children}
     </a>
   );

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { HomeScript } from "@/components/home/home-script";
 import { Icon } from "@/components/site/icons";
 import { RateLink, WaLink } from "@/components/site/links";
+import { StoreBadges } from "@/components/site/store-badges";
 import { pageMetadata } from "@/lib/metadata";
 import { APP_LINKS, CONTACT, REGISTRATION, SOCIALS } from "@/lib/site-config";
 
@@ -68,10 +69,13 @@ export default function Home() {
                 <RateLink className="btn btn--primary btn--lg">
                   Get my rate <Icon name="arrow" />
                 </RateLink>
-                <WaLink text={EXCHANGE} className="btn btn--glass btn--lg">
+                <WaLink text={EXCHANGE} bot className="btn btn--glass btn--lg">
                   <Icon name="wa" />
                   Chat on WhatsApp
                 </WaLink>
+              </div>
+              <div className="stores hero__stores">
+                <StoreBadges />
               </div>
               <div className="hero__proof">
                 <span className="stack" aria-hidden="true">
@@ -164,7 +168,7 @@ export default function Home() {
                     ₦—
                   </output>
                   <span className="ticket__rate">
-                    <span data-rate>—</span> · indicative
+                    <span data-rate>—</span> · live rate
                   </span>
                 </div>
                 <p className="seal" data-seal>
@@ -176,7 +180,7 @@ export default function Home() {
                   Lock rate on WhatsApp
                 </button>
                 <p className="note sr" id="rate-note" data-rate-note>
-                  Loading today’s market rate…
+                  Loading today’s rate…
                 </p>
               </form>
               <p className="hero__cap">Screens from the TWCEO app. Balances shown are sample data.</p>
@@ -186,9 +190,9 @@ export default function Home() {
       </section>
 
       {/* LIVE RATE TICKER (real data, labelled) */}
-      <section className="ticker" aria-label="Indicative market rates in naira">
+      <section className="ticker" aria-label="TWCEO sell rates in naira">
         <p className="ticker__lbl" data-ticker-lbl>
-          Live market rates in naira
+          Live TWCEO rates in naira
         </p>
         <div className="ticker__rail">
           <div className="ticker__track" data-ticker-track>
@@ -251,7 +255,7 @@ export default function Home() {
                     ))}
                   </ul>
                   <p className="ui__cap" data-feat-cap>
-                    Indicative market rates
+                    Live TWCEO sell rates
                   </p>
                 </div>
               </div>
@@ -642,8 +646,8 @@ export default function Home() {
           <div className="rates__head">
             <h2>Today’s rates, in&nbsp;naira.</h2>
             <p>
-              Your exact rate is locked when you confirm a trade. These are indicative market rates, so you always
-              know where the price is.
+              Our live buy and sell rates, refreshed every minute, so you always know where the price is. Your exact
+              rate is locked when you confirm a trade.
             </p>
             <RateLink className="btn btn--primary">Get my rate</RateLink>
           </div>
@@ -654,7 +658,10 @@ export default function Home() {
                   <tr>
                     <th scope="col">Asset</th>
                     <th scope="col" className="r">
-                      Market rate
+                      You sell
+                    </th>
+                    <th scope="col" className="r">
+                      You buy
                     </th>
                     <th scope="col" className="r">
                       24h
@@ -666,7 +673,7 @@ export default function Home() {
                 </thead>
                 <tbody data-rates-body>
                   <tr>
-                    <td colSpan={4} className="muted">
+                    <td colSpan={5} className="muted">
                       Loading rates…
                     </td>
                   </tr>
@@ -734,42 +741,8 @@ export default function Home() {
                 ))}
               </ul>
               <div className="stores">
-                {/* iPhone = TestFlight while Apple reviews the App Store listing (APP_LINKS in lib/site-config.ts) */}
-                <a
-                  className="gplay"
-                  href={APP_LINKS.ios}
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="Get the TWCEO iPhone app on Apple TestFlight"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      fill="#fff"
-                      d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.9 1.1.1 2.2-.6 2.8-1.4z"
-                    />
-                  </svg>
-                  <span>
-                    <small>iPhone, get it on</small>TestFlight
-                  </span>
-                </a>
-                <a
-                  className="gplay"
-                  href={APP_LINKS.android}
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="Get the TWCEO app on Google Play"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill="#4285F4" d="M3.6 1.8 13.3 11.9 3.6 22c-.3-.2-.5-.6-.5-1V2.8c0-.4.2-.8.5-1z" />
-                    <path fill="#34A853" d="M3.6 1.8 16.6 8.7l-3.3 3.2z" />
-                    <path fill="#EA4335" d="M3.6 22l9.7-10.1 3.3 3.3z" />
-                    <path fill="#FBBC04" d="m16.6 8.7 4 2.2c.9.5.9 1.7 0 2.2l-4 2.1-3.3-3.3z" />
-                  </svg>
-                  <span>
-                    <small>GET IT ON</small>Google Play
-                  </span>
-                </a>
-                <WaLink text={EXCHANGE} className="btn btn--glass btn--lg">
+                <StoreBadges />
+                <WaLink text={EXCHANGE} bot className="btn btn--glass btn--lg">
                   <Icon name="wa" />
                   Or trade on WhatsApp
                 </WaLink>

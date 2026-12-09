@@ -10,8 +10,11 @@ export const CONTACT = {
   email: "info@tradewithceo.com",
   phone: "+234 905 649 1780",
   phoneHref: "tel:+2349056491780",
-  // TO CONFIRM with TWCEO: the WhatsApp bot number. Until then, the footer number.
+  // wa.me needs digits only.
+  // Support: the TWCEO desk (+234 905 649 1780), for questions, help, partnerships and enquiries.
   whatsapp: "2349056491780",
+  // Trading: the WhatsApp bot (+234 903 987 3699), for buying and selling.
+  whatsappBot: "2349039873699",
 };
 
 export const SOCIALS = [
@@ -41,7 +44,11 @@ export const REGISTRATION: {
   office: null,
 };
 
-/** A WhatsApp chat with the TWCEO desk, with the first message already typed. */
-export function waLink(text = "Hi TWCEO") {
-  return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+/**
+ * A WhatsApp chat with the first message already typed.
+ * "support" (the default) opens the TWCEO desk; "bot" opens the trading bot.
+ */
+export function waLink(text = "Hi TWCEO", to: "support" | "bot" = "support") {
+  const number = to === "bot" ? CONTACT.whatsappBot : CONTACT.whatsapp;
+  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
