@@ -163,7 +163,7 @@ export default function ApproachPage() {
 
       <CtaBand title="Ready for a better standard of exchange?" text="Start an exchange and see the difference for yourself.">
         <RateLink className="btn btn--primary btn--lg">Get my rate</RateLink>
-        <WaLink text="Hi TWCEO, I'd like to make an exchange." className="btn btn--line btn--lg">
+        <WaLink text="Hi TWCEO, I'd like to make an exchange." bot className="btn btn--line btn--lg">
           <Icon name="wa" />
           Chat on WhatsApp
         </WaLink>

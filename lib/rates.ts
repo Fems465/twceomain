@@ -1,10 +1,11 @@
 /**
- * Indicative market rates in naira, from CoinGecko's public API, shared by every
- * part of the page that shows a rate (one request, however many listeners).
- * Labelled "indicative" wherever it appears; the page never invents a rate.
- * Swap RATE_SOURCE for TWCEO's own rate feed when they share it.
+ * TWCEO's live naira rates, shared by every part of the page that shows a rate
+ * (one request, however many listeners). The browser asks our own /api/rates,
+ * which reads TWCEO's rate feed on the server (app/api/rates/route.ts).
+ * The page never invents a rate: if the feed is down, it says so.
  */
 
+/** Coins the site knows about. `id` is CoinGecko's id, used only for the 24h change. */
 export const ASSETS = {
   USDT: { id: "tether", name: "Tether" },
   BTC: { id: "bitcoin", name: "Bitcoin" },
@@ -21,21 +22,35 @@ export type AssetKey = keyof typeof ASSETS;
 /** The four the rate card and homepage table trade in. */
 export const TRADE_ASSETS: AssetKey[] = ["USDT", "BTC", "ETH", "SOL"];
 
-export type Rate = { ngn: number; chg: number };
+export type Rate = {
+  /** naira per coin when the customer sells to TWCEO */
+  sell: number;
+  /** naira per coin when the customer buys from TWCEO */
+  buy: number;
+  /** 24-hour market change in %, or null when it isn't available */
+  chg: number | null;
+  canSell: boolean;
+  canBuy: boolean;
+  /** smallest trade, in coin units (0 = no minimum given) */
+  min: number;
+};
+
+/** What /api/rates returns. */
+export type RatesPayload = {
+  /** unix seconds when the server read TWCEO's feed */
+  at: number;
+  rates: Partial<Record<AssetKey, Rate>>;
+};
+
 export type RatesState = {
   rates: Partial<Record<AssetKey, Rate>> | null;
-  /** unix seconds of the newest quote */
+  /** unix seconds of the rates shown */
   at: number;
   /** true when the last fetch failed and there is nothing to show */
   failed: boolean;
 };
 
-const RATE_SOURCE =
-  "https://api.coingecko.com/api/v3/simple/price?ids=" +
-  Object.values(ASSETS)
-    .map((a) => a.id)
-    .join(",") +
-  "&vs_currencies=ngn&include_24hr_change=true&include_last_updated_at=true";
+const RATE_SOURCE = "/api/rates";
 const REFRESH_MS = 60_000;
 
 export const EMPTY_RATES: RatesState = { rates: null, at: 0, failed: false };
@@ -50,21 +65,9 @@ async function load() {
   try {
     const res = await fetch(RATE_SOURCE, { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
-    const j = (await res.json()) as Record<
-      string,
-      { ngn?: number; ngn_24h_change?: number; last_updated_at?: number }
-    >;
-    const next: Partial<Record<AssetKey, Rate>> = {};
-    let at = 0;
-    for (const [k, m] of Object.entries(ASSETS) as [AssetKey, (typeof ASSETS)[AssetKey]][]) {
-      const d = j[m.id];
-      if (d && Number.isFinite(d.ngn)) {
-        next[k] = { ngn: d.ngn as number, chg: d.ngn_24h_change || 0 };
-        at = Math.max(at, d.last_updated_at || 0);
-      }
-    }
-    if (!Object.keys(next).length) throw new Error("no rates");
-    state = { rates: next, at: at || Math.floor(Date.now() / 1000), failed: false };
+    const j = (await res.json()) as RatesPayload;
+    if (!j?.rates || !Object.keys(j.rates).length) throw new Error("no rates");
+    state = { rates: j.rates, at: j.at || Math.floor(Date.now() / 1000), failed: false };
   } catch {
     // keep the last good rates if there are any; only report failure when there's nothing
     if (!state.rates) state = { ...state, failed: true };

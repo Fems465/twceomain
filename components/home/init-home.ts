@@ -1,5 +1,5 @@
 /* TWCEO homepage behaviour, ported from the static build's app.js ("The Rate Desk").
-   Rates: indicative market rates (lib/rates.ts), clearly labelled; the page never invents a rate.
+   Rates: TWCEO's live buy/sell rates (lib/rates.ts via /api/rates); the page never invents a rate.
    Everything started here is stopped by the returned cleanup, so client-side navigation
    away from the homepage (and React's dev double-mount) leaves nothing running. */
 
@@ -8,7 +8,7 @@ import { scrollToEl } from "@/lib/lenis";
 import { ASSETS, coinSrc, subscribeRates, TRADE_ASSETS, type AssetKey, type RatesState } from "@/lib/rates";
 import { waLink } from "@/lib/site-config";
 
-const QUOTE_MINUTES = 15; // TO CONFIRM with TWCEO: how long a quote is held while the desk confirms
+const QUOTE_SECONDS = 60; // how long a quote is held: matches the 60-second rate lock in TWCEO's API
 const STEP_MS = 5200; // how long each "How it works" step plays
 // a sensible starting amount per coin, so switching USDT → BTC doesn't quote "500 BTC"
 const DEFAULT_AMOUNT: Record<string, string> = { USDT: "500", BTC: "0.01", ETH: "0.25", SOL: "5" };
@@ -114,8 +114,20 @@ export function initHome(): () => void {
       rateEl.textContent = "Rate from the desk on WhatsApp";
       return;
     }
-    rateEl.textContent = `1 ${a} = ${ngn(r.ngn)}`;
-    animateTo(parseAmount() * r.ngn);
+    if (!(sell ? r.canSell : r.canBuy)) {
+      cancelAnimationFrame(tween);
+      shown = 0;
+      outEl.textContent = "₦—";
+      rateEl.textContent = `${sell ? "Selling" : "Buying"} ${a} is paused right now. Ask the desk on WhatsApp`;
+      return;
+    }
+    const price = sell ? r.sell : r.buy;
+    const amt = parseAmount();
+    rateEl.textContent =
+      amt && r.min && amt < r.min
+        ? `1 ${a} = ${ngn(price)} · minimum ${r.min.toLocaleString("en-NG", { maximumFractionDigits: 8 })} ${a}`
+        : `1 ${a} = ${ngn(price)}`;
+    animateTo(amt * price);
   };
   const resetSeal = () => {
     clearInterval(quoteTimer);
@@ -151,14 +163,15 @@ export function initHome(): () => void {
       return;
     }
     const ref = "TW-" + String(Math.floor(10000 + Math.random() * 89999));
-    const r = rs.rates?.[a]?.ngn || 0;
+    const ra = rs.rates?.[a];
+    const r = ra && (sell ? ra.canSell : ra.canBuy) ? (sell ? ra.sell : ra.buy) : 0;
     const amtTxt = amt.toLocaleString("en-NG", { maximumFractionDigits: 8 });
     const msg = r
       ? `Hi TWCEO, I'd like to ${sell ? "sell" : "buy"} ${amtTxt} ${a}. Your site showed ${ngn(r)} per ${a} (about ${ngn(amt * r)}). Please confirm and lock my rate. Ref ${ref}.`
       : `Hi TWCEO, I'd like to ${sell ? "sell" : "buy"} ${amtTxt} ${a}. Please send me your rate. Ref ${ref}.`;
-    window.open(waLink(msg), "_blank", "noopener");
+    window.open(waLink(msg, "bot"), "_blank", "noopener");
     // the quote ticket: held while the desk confirms and locks it
-    let left = QUOTE_MINUTES * 60;
+    let left = QUOTE_SECONDS;
     const tick = () => {
       const mm = String(Math.floor(left / 60)).padStart(2, "0");
       const ss = String(left % 60).padStart(2, "0");
@@ -232,26 +245,33 @@ export function initHome(): () => void {
     const rates = rs.rates;
     if (!rates) return;
     const stamp = `updated ${wat(rs.at)} WAT`;
+    const px = (n: number, on: boolean) => (on ? `<span class="px">${ngn(n)}</span>` : `<span class="muted">Paused</span>`);
     if (body) {
       body.innerHTML = TRADE_ASSETS.map((k) => {
         const r = rates[k];
         if (!r) return "";
-        const up = r.chg >= 0;
+        const up = (r.chg ?? 0) >= 0;
+        const chg =
+          r.chg === null
+            ? `<span class="muted">—</span>`
+            : `<span class="chg ${up ? "up" : "down"}"><span aria-hidden="true">${up ? "▲" : "▼"}</span> ${pct(r.chg)}<span class="sr">${up ? " up" : " down"} in 24 hours</span></span>`;
         return `<tr>
           <td><div class="asset">${logo(k)}<div><b>${k}</b><small>${ASSETS[k].name}</small></div></div></td>
-          <td class="r"><span class="px">${ngn(r.ngn)}</span></td>
-          <td class="r"><span class="chg ${up ? "up" : "down"}"><span aria-hidden="true">${up ? "▲" : "▼"}</span> ${pct(r.chg)}<span class="sr">${up ? " up" : " down"} in 24 hours</span></span></td>
+          <td class="r">${px(r.sell, r.canSell)}</td>
+          <td class="r">${px(r.buy, r.canBuy)}</td>
+          <td class="r">${chg}</td>
           <td class="r"><button class="row-btn" type="button" data-pick="${k}">Get rate</button></td>
         </tr>`;
       }).join("");
     }
-    if (updated) updated.textContent = `Indicative market rates from CoinGecko · ${stamp} · refreshes every minute`;
-    // ticker (content doubled for a seamless loop)
+    if (updated) updated.textContent = `Live TWCEO rates · ${stamp} · refreshes every minute. 24h change is the market move.`;
+    // ticker (content doubled for a seamless loop); one price fits, so it shows the sell rate
     if (track && tickerLbl) {
       const items = TRADE_ASSETS.filter((k) => rates[k]).map((k) => {
         const r = rates[k]!;
-        const up = r.chg >= 0;
-        return `<span class="ticker__item">${logo(k, 30)}<span class="k">${k}</span>${ngn(r.ngn)}<small class="${up ? "up" : "down"}">${up ? "▲" : "▼"} ${pct(r.chg)}</small></span>`;
+        const up = (r.chg ?? 0) >= 0;
+        const chg = r.chg === null ? "" : `<small class="${up ? "up" : "down"}">${up ? "▲" : "▼"} ${pct(r.chg)}</small>`;
+        return `<span class="ticker__item">${logo(k, 30)}<span class="k">${k}</span>${ngn(r.sell)}${chg}</span>`;
       });
       // brand guardrail: the app and bot are 24/7; human support hours are not promised
       items.push(
@@ -261,40 +281,40 @@ export function initHome(): () => void {
       const set = items.join("");
       track.innerHTML = set + set.replace(/class="ticker__item"/g, 'class="ticker__item" aria-hidden="true"');
       track.style.animation = "";
-      tickerLbl.textContent = `Indicative market rates in naira · ${stamp}`;
+      tickerLbl.textContent = `TWCEO sell rates in naira · ${stamp}`;
     }
-    // pillar card + chat + payout tracker
+    // pillar card + chat + payout tracker (sell rates: the chat is someone selling USDT)
     const u = rates.USDT;
     if (u) {
       const fr = $("[data-feat-rate]");
-      if (fr) fr.textContent = ngn(u.ngn, 2);
+      if (fr) fr.textContent = ngn(u.sell, 2);
       const c = $("[data-feat-chg]");
       if (c) {
-        c.textContent = pct(u.chg);
-        c.className = "chg " + (u.chg >= 0 ? "up" : "down");
+        c.textContent = u.chg === null ? "" : pct(u.chg);
+        c.className = "chg " + ((u.chg ?? 0) >= 0 ? "up" : "down");
       }
-      $$("[data-chat-rate]").forEach((el) => { el.textContent = ngn(u.ngn); });
-      $$("[data-chat-out]").forEach((el) => { el.textContent = ngn(500 * u.ngn); });
+      $$("[data-chat-rate]").forEach((el) => { el.textContent = ngn(u.sell); });
+      $$("[data-chat-out]").forEach((el) => { el.textContent = ngn(500 * u.sell); });
     }
     $$("[data-feat-list] li").forEach((li, i) => {
       const k = (["BTC", "ETH", "SOL"] as const)[i];
       const r = rates[k];
       const cell = li.querySelector(".r");
-      if (r && cell) cell.textContent = ngn(r.ngn);
+      if (r && cell) cell.textContent = ngn(r.sell);
     });
-    if (featCap) featCap.textContent = `Indicative market rates · ${stamp}`;
+    if (featCap) featCap.textContent = `Live TWCEO sell rates · ${stamp}`;
   };
 
   const paintFailure = () => {
     const ask = waLink("Hi TWCEO, what are your rates today?");
     noteEl.textContent = "Live rate isn't available right now. Tap the button and the desk will quote you on WhatsApp.";
-    if (body) body.innerHTML = `<tr><td colspan="4" class="muted">Live rates aren't available right now. <a class="link" href="${ask}" target="_blank" rel="noopener">Ask the desk for today's rates</a>.</td></tr>`;
+    if (body) body.innerHTML = `<tr><td colspan="5" class="muted">Live rates aren't available right now. <a class="link" href="${ask}" target="_blank" rel="noopener">Ask the desk for today's rates</a>.</td></tr>`;
     if (updated) updated.textContent = "";
     if (track) {
       track.innerHTML = '<span class="ticker__item"><span class="k">Live rates are unavailable right now. Ask the desk on WhatsApp for today\'s rate.</span></span>';
       track.style.animation = "none";
     }
-    if (tickerLbl) tickerLbl.textContent = "Market rates in naira";
+    if (tickerLbl) tickerLbl.textContent = "TWCEO rates in naira";
     if (featCap) featCap.textContent = "Live rates unavailable right now";
     paintTicket();
   };
@@ -321,7 +341,7 @@ export function initHome(): () => void {
     if (!alive) return;
     rs = s;
     if (s.rates) {
-      noteEl.textContent = `Indicative market rate, updated ${wat(s.at)} WAT. Your exact rate and net payout are confirmed before you send anything.`;
+      noteEl.textContent = `Live TWCEO rate, updated ${wat(s.at)} WAT. Your exact rate and net payout are confirmed before you send anything.`;
       paintTicket();
       paintRates();
     } else if (s.failed) {

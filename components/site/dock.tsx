@@ -16,6 +16,7 @@ export function Dock() {
       <RateLink className="btn btn--primary">Get my rate</RateLink>
       <WaLink
         text="Hi TWCEO, I'd like to make an exchange."
+        bot
         className="btn btn--line icon-only"
         aria-label="Chat on WhatsApp"
       >

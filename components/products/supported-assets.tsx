@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 import { ngn, wat } from "@/lib/format";
 import { ASSETS, coinSrc, getRates, getServerRates, subscribeRates, type AssetKey } from "@/lib/rates";
 
-/** Every supported coin with its live indicative naira rate. */
+/** Every supported coin with TWCEO's live naira sell rate. */
 export function SupportedAssets() {
   const s = useSyncExternalStore(subscribeRates, getRates, getServerRates);
   const keys = Object.keys(ASSETS) as AssetKey[];
@@ -21,14 +21,14 @@ export function SupportedAssets() {
                 {ASSETS[k].name}
                 <small>{k}</small>
               </b>
-              <span className={r ? "r" : "r muted"}>{r ? ngn(r.ngn) : "—"}</span>
+              <span className={r ? "r" : "r muted"}>{r ? ngn(r.sell) : "—"}</span>
             </li>
           );
         })}
       </ul>
       <p className="cap">
         {s.rates
-          ? `Indicative market rates from CoinGecko · updated ${wat(s.at)} WAT. Your exact rate is the one you confirm.`
+          ? `Live TWCEO sell rates (what you get per coin) · updated ${wat(s.at)} WAT. Your exact rate is the one you confirm.`
           : s.failed
             ? "Live rates aren’t available right now. Ask the desk on WhatsApp for today’s rate."
             : "Loading today’s rates…"}
