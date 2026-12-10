@@ -3,16 +3,15 @@
 import { useSyncExternalStore } from "react";
 
 import { ngn, wat } from "@/lib/format";
-import { ASSETS, coinSrc, getRates, getServerRates, subscribeRates, type AssetKey } from "@/lib/rates";
+import { ALL_ASSETS, ASSETS, coinSrc, getRates, getServerRates, subscribeRates } from "@/lib/rates";
 
 /** Every supported coin with TWCEO's live naira sell rate. */
 export function SupportedAssets() {
   const s = useSyncExternalStore(subscribeRates, getRates, getServerRates);
-  const keys = Object.keys(ASSETS) as AssetKey[];
   return (
     <>
       <ul className="assets">
-        {keys.map((k) => {
+        {ALL_ASSETS.map((k) => {
           const r = s.rates?.[k];
           return (
             <li key={k}>

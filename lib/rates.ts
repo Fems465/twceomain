@@ -19,8 +19,8 @@ export const ASSETS = {
 } as const;
 
 export type AssetKey = keyof typeof ASSETS;
-/** The four the homepage rates table shows (the rate card and ticker show every asset). */
-export const TRADE_ASSETS: AssetKey[] = ["USDT", "BTC", "ETH", "SOL"];
+/** Every asset, in display order: the rate card, ticker, rates table and products list all use it. */
+export const ALL_ASSETS = Object.keys(ASSETS) as AssetKey[];
 
 export type Rate = {
   /** naira per coin when the customer sells to TWCEO */
