@@ -270,7 +270,7 @@ export function initHome(): () => void {
     if (updated) updated.textContent = `Live TWCEO rates · ${stamp} · refreshes every minute. 24h change is the market move.`;
     // ticker (content doubled for a seamless loop); one price fits, so it shows the sell rate
     if (track && tickerLbl) {
-      const items = TRADE_ASSETS.filter((k) => rates[k]).map((k) => {
+      const items = (Object.keys(ASSETS) as AssetKey[]).filter((k) => rates[k]).map((k) => {
         const r = rates[k]!;
         const up = (r.chg ?? 0) >= 0;
         const chg = r.chg === null ? "" : `<small class="${up ? "up" : "down"}">${up ? "▲" : "▼"} ${pct(r.chg)}</small>`;
@@ -284,6 +284,8 @@ export function initHome(): () => void {
       const set = items.join("");
       track.innerHTML = set + set.replace(/class="ticker__item"/g, 'class="ticker__item" aria-hidden="true"');
       track.style.animation = "";
+      // keep the scroll speed steady however many items there are (~7s each; 6 items was the 40s default)
+      track.style.setProperty("--dur", `${items.length * 7}s`);
       tickerLbl.textContent = `TWCEO sell rates in naira · ${stamp}`;
     }
     // pillar card + chat + payout tracker (sell rates: the chat is someone selling USDT)
