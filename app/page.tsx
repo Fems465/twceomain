@@ -6,7 +6,7 @@ import { Icon } from "@/components/site/icons";
 import { RateLink, WaLink } from "@/components/site/links";
 import { StoreBadges } from "@/components/site/store-badges";
 import { pageMetadata } from "@/lib/metadata";
-import { ASSETS, type AssetKey } from "@/lib/rates";
+import { ALL_ASSETS } from "@/lib/rates";
 import { APP_LINKS, CONTACT, REGISTRATION, SOCIALS } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
@@ -155,7 +155,7 @@ export default function Home() {
                     <img className="field__coin" src="/assets/coins/usdt.svg" alt="" width={28} height={28} data-asset-logo />
                     <select id="asset" name="asset" aria-label="Asset" defaultValue="USDT">
                       {/* every coin in TWCEO's rate feed (ASSETS in lib/rates.ts) */}
-                      {(Object.keys(ASSETS) as AssetKey[]).map((k) => (
+                      {ALL_ASSETS.map((k) => (
                         <option key={k} value={k}>
                           {k}
                         </option>

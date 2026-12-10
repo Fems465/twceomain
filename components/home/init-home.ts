@@ -5,7 +5,7 @@
 
 import { ngn, pct, wat } from "@/lib/format";
 import { scrollToEl } from "@/lib/lenis";
-import { ASSETS, coinSrc, subscribeRates, TRADE_ASSETS, type AssetKey, type RatesState } from "@/lib/rates";
+import { ALL_ASSETS, ASSETS, coinSrc, subscribeRates, type AssetKey, type RatesState } from "@/lib/rates";
 import { waLink } from "@/lib/site-config";
 
 const QUOTE_SECONDS = 60; // how long a quote is held: matches the 60-second rate lock in TWCEO's API
@@ -250,7 +250,7 @@ export function initHome(): () => void {
     const stamp = `updated ${wat(rs.at)} WAT`;
     const px = (n: number, on: boolean) => (on ? `<span class="px">${ngn(n)}</span>` : `<span class="muted">Paused</span>`);
     if (body) {
-      body.innerHTML = TRADE_ASSETS.map((k) => {
+      body.innerHTML = ALL_ASSETS.map((k) => {
         const r = rates[k];
         if (!r) return "";
         const up = (r.chg ?? 0) >= 0;
@@ -270,7 +270,7 @@ export function initHome(): () => void {
     if (updated) updated.textContent = `Live TWCEO rates · ${stamp} · refreshes every minute. 24h change is the market move.`;
     // ticker (content doubled for a seamless loop); one price fits, so it shows the sell rate
     if (track && tickerLbl) {
-      const items = (Object.keys(ASSETS) as AssetKey[]).filter((k) => rates[k]).map((k) => {
+      const items = ALL_ASSETS.filter((k) => rates[k]).map((k) => {
         const r = rates[k]!;
         const up = (r.chg ?? 0) >= 0;
         const chg = r.chg === null ? "" : `<small class="${up ? "up" : "down"}">${up ? "▲" : "▼"} ${pct(r.chg)}</small>`;
