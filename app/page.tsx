@@ -6,12 +6,13 @@ import { Icon } from "@/components/site/icons";
 import { RateLink, WaLink } from "@/components/site/links";
 import { StoreBadges } from "@/components/site/store-badges";
 import { pageMetadata } from "@/lib/metadata";
+import { ASSETS, type AssetKey } from "@/lib/rates";
 import { APP_LINKS, CONTACT, REGISTRATION, SOCIALS } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "TradeWithCEO | Crypto to Naira. Made simple.",
   description:
-    "Buy and sell BTC, ETH, USDT and 20+ assets for naira. See your rate before you send, get paid in 60 to 120 seconds, and talk to a real person when you need one. On the app and WhatsApp, around the clock.",
+    "Buy and sell BTC, ETH, USDT and 6 more cryptocurrencies for naira. See your rate before you send, get paid in 60 to 120 seconds, and talk to a real person when you need one. On the app and WhatsApp, around the clock.",
   path: "/",
 });
 
@@ -62,7 +63,7 @@ export default function Home() {
                 </span>
               </h1>
               <p className="lede">
-                Buy and sell BTC, ETH, USDT and 20+ assets for naira. See your rate before you send, get paid in
+                Buy and sell BTC, ETH, USDT and 6 more cryptocurrencies for naira. See your rate before you send, get paid in
                 60–120&nbsp;seconds, and talk to a real person whenever you need&nbsp;one.
               </p>
               <div className="ctas">
@@ -111,7 +112,7 @@ export default function Home() {
                   <dt>App + WhatsApp</dt>
                 </div>
                 <div>
-                  <dd>20+</dd>
+                  <dd>9</dd>
                   <dt>Assets to trade</dt>
                 </div>
               </dl>
@@ -153,10 +154,12 @@ export default function Home() {
                     />
                     <img className="field__coin" src="/assets/coins/usdt.svg" alt="" width={28} height={28} data-asset-logo />
                     <select id="asset" name="asset" aria-label="Asset" defaultValue="USDT">
-                      <option value="USDT">USDT</option>
-                      <option value="BTC">BTC</option>
-                      <option value="ETH">ETH</option>
-                      <option value="SOL">SOL</option>
+                      {/* every coin in TWCEO's rate feed (ASSETS in lib/rates.ts) */}
+                      {(Object.keys(ASSETS) as AssetKey[]).map((k) => (
+                        <option key={k} value={k}>
+                          {k}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>

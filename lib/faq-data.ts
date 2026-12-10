@@ -113,7 +113,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "Which cryptocurrencies does TWCEO support?",
         answer: [
-          { type: "p", text: "We support major digital assets, including:" },
+          { type: "p", text: "We support these 9 cryptocurrencies:" },
           {
             type: "ul",
             items: [

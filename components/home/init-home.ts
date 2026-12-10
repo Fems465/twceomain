@@ -11,7 +11,10 @@ import { waLink } from "@/lib/site-config";
 const QUOTE_SECONDS = 60; // how long a quote is held: matches the 60-second rate lock in TWCEO's API
 const STEP_MS = 5200; // how long each "How it works" step plays
 // a sensible starting amount per coin, so switching USDT → BTC doesn't quote "500 BTC"
-const DEFAULT_AMOUNT: Record<string, string> = { USDT: "500", BTC: "0.01", ETH: "0.25", SOL: "5" };
+const DEFAULT_AMOUNT: Record<string, string> = {
+  USDT: "500", BTC: "0.01", ETH: "0.25", SOL: "5",
+  USDC: "500", BNB: "1", TRX: "2000", LTC: "10", BCH: "2",
+};
 
 export function initHome(): () => void {
   const ac = new AbortController();
@@ -267,7 +270,7 @@ export function initHome(): () => void {
     if (updated) updated.textContent = `Live TWCEO rates · ${stamp} · refreshes every minute. 24h change is the market move.`;
     // ticker (content doubled for a seamless loop); one price fits, so it shows the sell rate
     if (track && tickerLbl) {
-      const items = TRADE_ASSETS.filter((k) => rates[k]).map((k) => {
+      const items = (Object.keys(ASSETS) as AssetKey[]).filter((k) => rates[k]).map((k) => {
         const r = rates[k]!;
         const up = (r.chg ?? 0) >= 0;
         const chg = r.chg === null ? "" : `<small class="${up ? "up" : "down"}">${up ? "▲" : "▼"} ${pct(r.chg)}</small>`;
@@ -281,6 +284,8 @@ export function initHome(): () => void {
       const set = items.join("");
       track.innerHTML = set + set.replace(/class="ticker__item"/g, 'class="ticker__item" aria-hidden="true"');
       track.style.animation = "";
+      // keep the scroll speed steady however many items there are (~7s each; 6 items was the 40s default)
+      track.style.setProperty("--dur", `${items.length * 7}s`);
       tickerLbl.textContent = `TWCEO sell rates in naira · ${stamp}`;
     }
     // pillar card + chat + payout tracker (sell rates: the chat is someone selling USDT)
