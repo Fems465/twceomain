@@ -19,7 +19,7 @@ export const ASSETS = {
 } as const;
 
 export type AssetKey = keyof typeof ASSETS;
-/** The four the rate card and homepage table trade in. */
+/** The four the homepage rates table and ticker show (the rate card offers every asset). */
 export const TRADE_ASSETS: AssetKey[] = ["USDT", "BTC", "ETH", "SOL"];
 
 export type Rate = {

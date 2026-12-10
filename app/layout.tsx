@@ -18,7 +18,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 const title = "TradeWithCEO | Crypto to Naira. Made simple.";
 const description =
-  "Buy and sell BTC, ETH, USDT and 20+ assets for naira. See your rate before you send, get paid in 60 to 120 seconds, and talk to a real person when you need one. On the app and WhatsApp, around the clock.";
+  "Buy and sell BTC, ETH, USDT and 6 more cryptocurrencies for naira. See your rate before you send, get paid in 60 to 120 seconds, and talk to a real person when you need one. On the app and WhatsApp, around the clock.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

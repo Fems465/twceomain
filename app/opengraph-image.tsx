@@ -55,7 +55,7 @@ export default async function Image() {
           >
             tradewithceo.com
           </div>
-          <div style={{ marginLeft: 20, color: "#BEB7D9" }}>BTC · ETH · USDT · SOL and 20+ assets</div>
+          <div style={{ marginLeft: 20, color: "#BEB7D9" }}>BTC · ETH · USDT · SOL and 5 more</div>
         </div>
       </div>
     ),

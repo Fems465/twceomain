@@ -63,7 +63,7 @@ export default function ProductsPage() {
                 </p>
                 <Checks
                   items={[
-                    "20+ supported assets, including BTC, ETH, USDT and SOL",
+                    "9 supported cryptocurrencies, including BTC, ETH, USDT and SOL",
                     "Rate locked at confirmation, with no mid-transaction changes",
                     "Payouts processed in seconds, not hours",
                     "The app and WhatsApp bot run 24 hours a day, 7 days a week",

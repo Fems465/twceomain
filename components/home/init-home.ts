@@ -11,7 +11,10 @@ import { waLink } from "@/lib/site-config";
 const QUOTE_SECONDS = 60; // how long a quote is held: matches the 60-second rate lock in TWCEO's API
 const STEP_MS = 5200; // how long each "How it works" step plays
 // a sensible starting amount per coin, so switching USDT → BTC doesn't quote "500 BTC"
-const DEFAULT_AMOUNT: Record<string, string> = { USDT: "500", BTC: "0.01", ETH: "0.25", SOL: "5" };
+const DEFAULT_AMOUNT: Record<string, string> = {
+  USDT: "500", BTC: "0.01", ETH: "0.25", SOL: "5",
+  USDC: "500", BNB: "1", TRX: "2000", LTC: "10", BCH: "2",
+};
 
 export function initHome(): () => void {
   const ac = new AbortController();
