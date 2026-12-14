@@ -20,16 +20,41 @@ const EXCHANGE = "Hi TWCEO, I'd like to make an exchange.";
 
 // Real customer reviews, as published on the previous tradewithceo.com.
 const REVIEWS = [
-  { quote: "Traded with TWCEO a couple of times and the transactions have been smooth, with payments coming in on time.", name: "Sotonye Kalio" },
-  { quote: "Their rates are good, and I like that I don’t have to wait forever to get my payment.", name: "Chizi Amadi" },
-  { quote: "Honestly, the whole process was easy and my payment came through without any issues.", name: "David Igbeta" },
-  { quote: "Good rates, fast transactions, and secure payments.", name: "Ronald Dappa" },
-  { quote: "I’ve had a good experience with TWCEO so far, and the quick payments make trading with them convenient.", name: "Timileyin Adeola" },
+  {
+    quote:
+      "Traded with TWCEO a couple of times and the transactions have been smooth, with payments coming in on time.",
+    name: "Sotonye Kalio",
+  },
+  {
+    quote:
+      "Their rates are good, and I like that I don’t have to wait forever to get my payment.",
+    name: "Chizi Amadi",
+  },
+  {
+    quote:
+      "Honestly, the whole process was easy and my payment came through without any issues.",
+    name: "David Igbeta",
+  },
+  {
+    quote: "Good rates, fast transactions, and secure payments.",
+    name: "Ronald Dappa",
+  },
+  {
+    quote:
+      "I’ve had a good experience with TWCEO so far, and the quick payments make trading with them convenient.",
+    name: "Timileyin Adeola",
+  },
 ];
 // the second review starts in the middle; the script rotates from there
 const slotFor = (i: number) => {
   const d = (i - 1 + REVIEWS.length) % REVIEWS.length;
-  return d === 0 ? "center" : d === 1 ? "right" : d === REVIEWS.length - 1 ? "left" : "hidden";
+  return d === 0
+    ? "center"
+    : d === 1
+      ? "right"
+      : d === REVIEWS.length - 1
+        ? "left"
+        : "hidden";
 };
 
 const v = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -37,8 +62,14 @@ const v = (i: number) => ({ "--i": i }) as CSSProperties;
 export default function Home() {
   // Registration rows only show once TWCEO has confirmed them (lib/site-config.ts).
   const reg = [
-    REGISTRATION.rcNumber && { dt: "CAC registration", dd: `RC ${REGISTRATION.rcNumber}` },
-    REGISTRATION.secStatus && { dt: "SEC Nigeria status", dd: REGISTRATION.secStatus },
+    REGISTRATION.rcNumber && {
+      dt: "CAC registration",
+      dd: `RC ${REGISTRATION.rcNumber}`,
+    },
+    REGISTRATION.secStatus && {
+      dt: "SEC Nigeria status",
+      dd: REGISTRATION.secStatus,
+    },
     REGISTRATION.office && { dt: "Registered office", dd: REGISTRATION.office },
   ].filter(Boolean) as { dt: string; dd: string }[];
 
@@ -52,7 +83,8 @@ export default function Home() {
               <p className="hero__tag">
                 <i aria-hidden="true" />
                 <b>Trading since 2022</b>
-                <span aria-hidden="true">·</span>Zero fees on your first three trades
+                <span aria-hidden="true">·</span>Zero fees on your first three
+                trades
               </p>
               <h1>
                 <span className="l1">
@@ -63,8 +95,10 @@ export default function Home() {
                 </span>
               </h1>
               <p className="lede">
-                Buy and sell BTC, ETH, USDT and 6 more cryptocurrencies for naira. See your rate before you send, get paid in
-                60–120&nbsp;seconds, and talk to a real person whenever you need&nbsp;one.
+                Buy and sell BTC, ETH, USDT and 6 more cryptocurrencies for
+                naira. See your rate before you send, get paid in
+                60–120&nbsp;seconds, and talk to a real person whenever you
+                need&nbsp;one.
               </p>
               <div className="ctas">
                 <RateLink className="btn btn--primary btn--lg">
@@ -81,11 +115,17 @@ export default function Home() {
               <div className="hero__proof">
                 <span className="stack" aria-hidden="true">
                   {["usdt", "btc", "eth", "sol"].map((c) => (
-                    <img key={c} src={`/assets/coins/${c}.svg`} alt="" width={30} height={30} />
+                    <img
+                      key={c}
+                      src={`/assets/coins/${c}.svg`}
+                      alt=""
+                      width={30}
+                      height={30}
+                    />
                   ))}
                 </span>
                 <p>
-                  <b>5,000+</b> trades completed since 2022
+                  <b>33,000+</b> trades completed since 2022
                 </p>
               </div>
             </div>
@@ -117,8 +157,19 @@ export default function Home() {
                 </div>
               </dl>
               {/* The locked-rate ticket */}
-              <form className="ticket" id="ticket" data-ticket aria-labelledby="ticket-title" noValidate>
-                <button className="ticket__close" type="button" data-rate-close aria-label="Close">
+              <form
+                className="ticket"
+                id="ticket"
+                data-ticket
+                aria-labelledby="ticket-title"
+                noValidate
+              >
+                <button
+                  className="ticket__close"
+                  type="button"
+                  data-rate-close
+                  aria-label="Close"
+                >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M6 6l12 12M18 6 6 18" />
                   </svg>
@@ -129,7 +180,12 @@ export default function Home() {
                   </h2>
                   <div className="seg" role="radiogroup" aria-label="Trade">
                     <label>
-                      <input type="radio" name="side" value="sell" defaultChecked />
+                      <input
+                        type="radio"
+                        name="side"
+                        value="sell"
+                        defaultChecked
+                      />
                       <span>Sell</span>
                     </label>
                     <label>
@@ -152,8 +208,20 @@ export default function Home() {
                       defaultValue="500"
                       aria-describedby="rate-note"
                     />
-                    <img className="field__coin" src="/assets/coins/usdt.svg" alt="" width={28} height={28} data-asset-logo />
-                    <select id="asset" name="asset" aria-label="Asset" defaultValue="USDT">
+                    <img
+                      className="field__coin"
+                      src="/assets/coins/usdt.svg"
+                      alt=""
+                      width={28}
+                      height={28}
+                      data-asset-logo
+                    />
+                    <select
+                      id="asset"
+                      name="asset"
+                      aria-label="Asset"
+                      defaultValue="USDT"
+                    >
                       {/* every coin in TWCEO's rate feed (ASSETS in lib/rates.ts) */}
                       {ALL_ASSETS.map((k) => (
                         <option key={k} value={k}>
@@ -167,7 +235,12 @@ export default function Home() {
                   <span className="lbl" data-out-label>
                     You receive
                   </span>
-                  <output className="num" id="out" htmlFor="amount asset" aria-live="polite">
+                  <output
+                    className="num"
+                    id="out"
+                    htmlFor="amount asset"
+                    aria-live="polite"
+                  >
                     ₦—
                   </output>
                   <span className="ticket__rate">
@@ -178,7 +251,11 @@ export default function Home() {
                   <Icon name="lock" />
                   <span data-seal-text>Locks the moment you confirm</span>
                 </p>
-                <button className="btn btn--primary btn--block" type="submit" data-lock>
+                <button
+                  className="btn btn--primary btn--block"
+                  type="submit"
+                  data-lock
+                >
                   <Icon name="wa" />
                   Lock rate on WhatsApp
                 </button>
@@ -186,7 +263,9 @@ export default function Home() {
                   Loading today’s rate…
                 </p>
               </form>
-              <p className="hero__cap">Screens from the TWCEO app. Balances shown are sample data.</p>
+              <p className="hero__cap">
+                Screens from the TWCEO app. Balances shown are sample data.
+              </p>
             </div>
           </div>
         </div>
@@ -209,12 +288,14 @@ export default function Home() {
         <div className="wrap">
           <div className="head head--center">
             <p className="pillars" aria-hidden="true">
-              <span>Simple.</span> <span>Fast.</span> <span>Available.</span> <span>Human.</span>
+              <span>Simple.</span> <span>Fast.</span> <span>Available.</span>{" "}
+              <span>Human.</span>
             </p>
             <h2>Built on what you’ve been telling us since&nbsp;2022.</h2>
             <p>
-              You asked for simple, fast and always open, with real people behind it. So that’s what we built. The
-              convenience of technology, with the reassurance of real people.
+              You asked for simple, fast and always open, with real people
+              behind it. So that’s what we built. The convenience of technology,
+              with the reassurance of real people.
             </p>
           </div>
 
@@ -224,8 +305,9 @@ export default function Home() {
                 <span className="feat__no">01 · Simple</span>
                 <h3>Your rate, before you send.</h3>
                 <p>
-                  No charts to decode, no jargon. See the exact naira rate and your net payout before you commit
-                  anything. Once you confirm, the rate is final.
+                  No charts to decode, no jargon. See the exact naira rate and
+                  your net payout before you commit anything. Once you confirm,
+                  the rate is final.
                 </p>
                 <RateLink className="arrow-btn" aria-label="Get my rate">
                   <Icon name="arrow" />
@@ -248,7 +330,13 @@ export default function Home() {
                       ["sol", "Solana", "SOL"],
                     ].map(([c, n, k]) => (
                       <li key={k}>
-                        <img className="coin" src={`/assets/coins/${c}.svg`} alt="" width={36} height={36} />
+                        <img
+                          className="coin"
+                          src={`/assets/coins/${c}.svg`}
+                          alt=""
+                          width={36}
+                          height={36}
+                        />
                         <b>
                           {n}
                           <small>{k}</small>
@@ -269,10 +357,14 @@ export default function Home() {
                 <span className="feat__no">02 · Fast</span>
                 <h3>Paid in 60 to 120 seconds.</h3>
                 <p>
-                  Funds are released the moment your trade completes, straight to the bank account in your name. No
-                  batches, no office hours.
+                  Funds are released the moment your trade completes, straight
+                  to the bank account in your name. No batches, no office hours.
                 </p>
-                <Link className="arrow-btn" href="/#how" aria-label="See how it works">
+                <Link
+                  className="arrow-btn"
+                  href="/#how"
+                  aria-label="See how it works"
+                >
                   <Icon name="arrow" />
                 </Link>
               </div>
@@ -317,7 +409,9 @@ export default function Home() {
                       <time>1:42</time>
                     </li>
                   </ol>
-                  <p className="ui__cap">Example trade. Names and numbers are illustrative.</p>
+                  <p className="ui__cap">
+                    Example trade. Names and numbers are illustrative.
+                  </p>
                 </div>
               </div>
             </article>
@@ -327,10 +421,15 @@ export default function Home() {
                 <span className="feat__no">03 · Available</span>
                 <h3>Open when you are.</h3>
                 <p>
-                  Crypto doesn’t keep office hours, and neither do we. The app and the TWCEO WhatsApp bot take trades
-                  around the clock: early morning, late night, weekends.
+                  Crypto doesn’t keep office hours, and neither do we. The app
+                  and the TWCEO WhatsApp bot take trades around the clock: early
+                  morning, late night, weekends.
                 </p>
-                <Link className="arrow-btn" href="/#app" aria-label="Get the app">
+                <Link
+                  className="arrow-btn"
+                  href="/#app"
+                  aria-label="Get the app"
+                >
                   <Icon name="arrow" />
                 </Link>
               </div>
@@ -357,7 +456,12 @@ export default function Home() {
                   <ul className="ui__list ui__list--status">
                     <li>
                       <span className="ui__ic ui__ic--app">
-                        <img src="/assets/favicon.svg" alt="" width={36} height={36} />
+                        <img
+                          src="/assets/favicon.svg"
+                          alt=""
+                          width={36}
+                          height={36}
+                        />
                       </span>
                       <b>
                         TWCEO app<small>iPhone and Android</small>
@@ -374,7 +478,9 @@ export default function Home() {
                       <span className="r open">Open</span>
                     </li>
                   </ul>
-                  <p className="ui__cap">Live Lagos time. Both run around the clock.</p>
+                  <p className="ui__cap">
+                    Live Lagos time. Both run around the clock.
+                  </p>
                 </div>
               </div>
             </article>
@@ -384,15 +490,24 @@ export default function Home() {
                 <span className="feat__no">04 · Human</span>
                 <h3>Real people behind the tech.</h3>
                 <p>
-                  The app and the bot handle the speed. When something needs a person (a question, a delay, a second
-                  opinion), you talk to someone on the TWCEO desk. Not a script.
+                  The app and the bot handle the speed. When something needs a
+                  person (a question, a delay, a second opinion), you talk to
+                  someone on the TWCEO desk. Not a script.
                 </p>
-                <WaLink text={EXCHANGE} className="arrow-btn" aria-label="Talk to the desk on WhatsApp">
+                <WaLink
+                  text={EXCHANGE}
+                  className="arrow-btn"
+                  aria-label="Talk to the desk on WhatsApp"
+                >
                   <Icon name="arrow" />
                 </WaLink>
               </div>
               <div className="feat__ui">
-                <figure className="ui ui--chat chat" data-chat aria-label="Example WhatsApp conversation with the TWCEO desk">
+                <figure
+                  className="ui ui--chat chat"
+                  data-chat
+                  aria-label="Example WhatsApp conversation with the TWCEO desk"
+                >
                   <div className="chat__bar">
                     <span className="chat__av">
                       <img src="/assets/logo-white.png" alt="" />
@@ -411,8 +526,9 @@ export default function Home() {
                       </time>
                     </p>
                     <p className="msg">
-                      Hi Ada. Your rate is <b data-chat-rate>₦—</b> per USDT. You’ll receive <b data-chat-out>₦—</b> to
-                      GTBank ••4821. Rate locked, ref TW-48213.<time>10:41</time>
+                      Hi Ada. Your rate is <b data-chat-rate>₦—</b> per USDT.
+                      You’ll receive <b data-chat-out>₦—</b> to GTBank ••4821.
+                      Rate locked, ref TW-48213.<time>10:41</time>
                     </p>
                     <p className="msg msg--me">
                       Sent
@@ -421,7 +537,8 @@ export default function Home() {
                       </time>
                     </p>
                     <p className="msg">
-                      Received and confirmed. <b data-chat-out>₦—</b> is on its way.<time>10:43</time>
+                      Received and confirmed. <b data-chat-out>₦—</b> is on its
+                      way.<time>10:43</time>
                     </p>
                     <p className="typing" aria-hidden="true">
                       <i />
@@ -429,7 +546,9 @@ export default function Home() {
                       <i />
                     </p>
                   </div>
-                  <figcaption className="ui__cap">Example conversation. Names and numbers are illustrative.</figcaption>
+                  <figcaption className="ui__cap">
+                    Example conversation. Names and numbers are illustrative.
+                  </figcaption>
                 </figure>
               </div>
             </article>
@@ -443,12 +562,18 @@ export default function Home() {
           <div className="wrap">
             <div className="head head--split">
               <h2>Know exactly where you stand.</h2>
-              <p>The rules we keep on every trade, and what each part costs. No small print.</p>
+              <p>
+                The rules we keep on every trade, and what each part costs. No
+                small print.
+              </p>
             </div>
             <div className="bento">
               <article className="bcard bcard--tall">
                 <h3>Your agreed rate is final</h3>
-                <p>Once your rate is locked, it stays locked. The terms you approve are the terms delivered.</p>
+                <p>
+                  Once your rate is locked, it stays locked. The terms you
+                  approve are the terms delivered.
+                </p>
                 <figure className="receipt">
                   <img
                     src="/assets/img/screen-transaction.webp"
@@ -487,15 +612,15 @@ export default function Home() {
               <article className="bcard">
                 <h3>Your name, your bank</h3>
                 <p>
-                  Payouts only go to a bank account in the name on your verified profile. Third-party withdrawals are
-                  rejected automatically.
+                  Payouts only go to a bank account in the name on your verified
+                  profile. Third-party withdrawals are rejected automatically.
                 </p>
               </article>
               <article className="bcard">
                 <h3>Verified in minutes</h3>
                 <p>
-                  Tier 1 and 2 checks are automatic and usually take under 2 minutes. Tier 3 is reviewed within one
-                  business day.
+                  Tier 1 and 2 checks are automatic and usually take under 2
+                  minutes. Tier 3 is reviewed within one business day.
                 </p>
               </article>
               <article className="bcard bcard--reg">
@@ -507,7 +632,9 @@ export default function Home() {
                 ) : (
                   <>
                     <h3>Questions or complaints</h3>
-                    <p>Talk to a real person on the TWCEO desk, or write to us.</p>
+                    <p>
+                      Talk to a real person on the TWCEO desk, or write to us.
+                    </p>
                   </>
                 )}
                 <dl className="reg">
@@ -538,7 +665,10 @@ export default function Home() {
                       <div>
                         <dt>WhatsApp</dt>
                         <dd>
-                          <WaLink className="link" text="Hi TWCEO, I need help with a trade.">
+                          <WaLink
+                            className="link"
+                            text="Hi TWCEO, I need help with a trade."
+                          >
                             Chat with the desk
                           </WaLink>
                         </dd>
@@ -546,7 +676,12 @@ export default function Home() {
                       <div>
                         <dt>{SOCIALS[0].label}</dt>
                         <dd>
-                          <a className="link" href={SOCIALS[0].href} target="_blank" rel="noopener">
+                          <a
+                            className="link"
+                            href={SOCIALS[0].href}
+                            target="_blank"
+                            rel="noopener"
+                          >
                             {SOCIALS[0].handle}
                           </a>
                         </dd>
@@ -557,7 +692,9 @@ export default function Home() {
               </article>
             </div>
             <div className="ctas ctas--center">
-              <RateLink className="btn btn--primary btn--lg">Get my rate</RateLink>
+              <RateLink className="btn btn--primary btn--lg">
+                Get my rate
+              </RateLink>
               <Link className="btn btn--glass btn--lg" href="/#faq">
                 Read the FAQ
               </Link>
@@ -571,26 +708,31 @@ export default function Home() {
         <div className="wrap">
           <div className="head head--center">
             <h2>Three steps. Usually under five&nbsp;minutes.</h2>
-            <p>No funds move until you’ve seen the exact rate and your net payout.</p>
+            <p>
+              No funds move until you’ve seen the exact rate and your net
+              payout.
+            </p>
           </div>
           <div className="steps" data-steps>
             <div className="tabs" role="tablist" aria-label="How it works">
-              {["Lock your rate", "Send and confirm", "Get paid"].map((t, i) => (
-                <button
-                  key={t}
-                  role="tab"
-                  id={`t${i + 1}`}
-                  aria-controls={`p${i + 1}`}
-                  aria-selected={i === 0}
-                  tabIndex={i === 0 ? 0 : -1}
-                  data-step={i}
-                  type="button"
-                >
-                  <span>{i + 1}</span>
-                  {t}
-                  <i className="tabs__bar" aria-hidden="true" />
-                </button>
-              ))}
+              {["Lock your rate", "Send and confirm", "Get paid"].map(
+                (t, i) => (
+                  <button
+                    key={t}
+                    role="tab"
+                    id={`t${i + 1}`}
+                    aria-controls={`p${i + 1}`}
+                    aria-selected={i === 0}
+                    tabIndex={i === 0 ? 0 : -1}
+                    data-step={i}
+                    type="button"
+                  >
+                    <span>{i + 1}</span>
+                    {t}
+                    <i className="tabs__bar" aria-hidden="true" />
+                  </button>
+                ),
+              )}
             </div>
             <div className="steps__panel tint">
               <div className="steps__copy">
@@ -598,24 +740,37 @@ export default function Home() {
                   <span className="time">About 1 minute</span>
                   <h3>Lock your rate</h3>
                   <p>
-                    Choose your asset and amount. We show your exact rate and what you’ll receive before you commit.
-                    Once you confirm, the rate is final.
+                    Choose your asset and amount. We show your exact rate and
+                    what you’ll receive before you commit. Once you confirm, the
+                    rate is final.
                   </p>
                 </div>
-                <div role="tabpanel" id="p2" aria-labelledby="t2" data-panel hidden>
+                <div
+                  role="tabpanel"
+                  id="p2"
+                  aria-labelledby="t2"
+                  data-panel
+                  hidden
+                >
                   <span className="time">1–10 minutes on-chain</span>
                   <h3>Send and confirm</h3>
                   <p>
-                    Send your crypto or naira. Our team tracks and verifies every step in real time, so you’re never
-                    waiting in a queue.
+                    Send your crypto or naira. Our team tracks and verifies
+                    every step in real time, so you’re never waiting in a queue.
                   </p>
                 </div>
-                <div role="tabpanel" id="p3" aria-labelledby="t3" data-panel hidden>
+                <div
+                  role="tabpanel"
+                  id="p3"
+                  aria-labelledby="t3"
+                  data-panel
+                  hidden
+                >
                   <span className="time">60–120 seconds</span>
                   <h3>Get paid</h3>
                   <p>
-                    Funds are released the moment the trade completes, to the bank account in your name. No batches,
-                    no office hours.
+                    Funds are released the moment the trade completes, to the
+                    bank account in your name. No batches, no office hours.
                   </p>
                 </div>
                 <RateLink className="btn btn--primary">Get my rate</RateLink>
@@ -623,9 +778,18 @@ export default function Home() {
               {/* Real TWCEO app screens in a photographic iPhone mockup */}
               <div className="phones">
                 {[
-                  ["mock-select", "TWCEO app: choosing the crypto to trade, with live prices"],
-                  ["mock-transaction", "TWCEO app: a confirmed transaction with network, confirmations and fee"],
-                  ["mock-home", "TWCEO app: home screen with naira portfolio balance"],
+                  [
+                    "mock-select",
+                    "TWCEO app: choosing the crypto to trade, with live prices",
+                  ],
+                  [
+                    "mock-transaction",
+                    "TWCEO app: a confirmed transaction with network, confirmations and fee",
+                  ],
+                  [
+                    "mock-home",
+                    "TWCEO app: home screen with naira portfolio balance",
+                  ],
                 ].map(([f, alt], i) => (
                   <figure
                     key={f}
@@ -633,12 +797,21 @@ export default function Home() {
                     data-phone={i}
                     style={{ "--o": i, "--ao": i } as CSSProperties}
                   >
-                    <img src={`/assets/img/${f}.webp`} alt={alt} width={640} height={1320} loading="lazy" />
+                    <img
+                      src={`/assets/img/${f}.webp`}
+                      alt={alt}
+                      width={640}
+                      height={1320}
+                      loading="lazy"
+                    />
                   </figure>
                 ))}
               </div>
             </div>
-            <p className="cap">Screens from the TWCEO app. Balances and prices shown are sample data.</p>
+            <p className="cap">
+              Screens from the TWCEO app. Balances and prices shown are sample
+              data.
+            </p>
           </div>
         </div>
       </section>
@@ -649,8 +822,9 @@ export default function Home() {
           <div className="rates__head">
             <h2>Today’s rates, in&nbsp;naira.</h2>
             <p>
-              Our live buy and sell rates, refreshed every minute, so you always know where the price is. Your exact
-              rate is locked when you confirm a trade.
+              Our live buy and sell rates, refreshed every minute, so you always
+              know where the price is. Your exact rate is locked when you
+              confirm a trade.
             </p>
             <RateLink className="btn btn--primary">Get my rate</RateLink>
           </div>
@@ -696,9 +870,17 @@ export default function Home() {
           <div className="biz tint">
             <div className="biz__copy">
               <span className="pill">For businesses</span>
-              <h2>High volume. Custom rates. One person who knows your account.</h2>
-              <p>For companies and high-volume traders who exchange crypto regularly. Minimum volume applies.</p>
-              <WaLink text="Hi TWCEO, I'd like to ask about bulk exchange for my business." className="btn btn--ink">
+              <h2>
+                High volume. Custom rates. One person who knows your account.
+              </h2>
+              <p>
+                For companies and high-volume traders who exchange crypto
+                regularly. Minimum volume applies.
+              </p>
+              <WaLink
+                text="Hi TWCEO, I'd like to ask about bulk exchange for my business."
+                className="btn btn--ink"
+              >
                 Enquire about bulk exchange <Icon name="arrow" />
               </WaLink>
             </div>
@@ -727,8 +909,8 @@ export default function Home() {
               <p className="eyebrow eyebrow--night">The TWCEO app</p>
               <h2>Trade like a CEO, from your phone.</h2>
               <p className="lede">
-                Your naira portfolio, live prices and every trade in one place. Send, receive, buy and withdraw without
-                leaving the app.
+                Your naira portfolio, live prices and every trade in one place.
+                Send, receive, buy and withdraw without leaving the app.
               </p>
               <ul className="app__list">
                 {[
@@ -754,8 +936,9 @@ export default function Home() {
                 <b>Version 1.0.</b> We’re just getting started.
               </p>
               <p className="app__cap">
-                On iPhone, the app installs through Apple’s TestFlight while the App Store listing is in review.
-                Balances shown in the app image are sample data.
+                On iPhone, the app installs through Apple’s TestFlight while the
+                App Store listing is in review. Balances shown in the app image
+                are sample data.
               </p>
             </div>
             <div className="app__stage">
@@ -780,7 +963,12 @@ export default function Home() {
               <p className="hero__tag tag--sm">From our customers</p>
               <h2>What people say once their money&nbsp;lands.</h2>
             </div>
-            <div className="tcards" data-tcards aria-roledescription="carousel" aria-label="Customer reviews">
+            <div
+              className="tcards"
+              data-tcards
+              aria-roledescription="carousel"
+              aria-label="Customer reviews"
+            >
               {REVIEWS.map((r, i) => (
                 <blockquote
                   key={r.name}
@@ -789,7 +977,14 @@ export default function Home() {
                   aria-hidden={slotFor(i) !== "center"}
                   aria-label={`Review ${i + 1} of ${REVIEWS.length}`}
                 >
-                  <img className="tcard__av" src={`/assets/avatars/r${i + 1}.svg`} alt="" width={64} height={64} loading="lazy" />
+                  <img
+                    className="tcard__av"
+                    src={`/assets/avatars/r${i + 1}.svg`}
+                    alt=""
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                  />
                   <p>“{r.quote}”</p>
                   <footer>
                     <b>{r.name}</b>
@@ -799,15 +994,28 @@ export default function Home() {
               ))}
             </div>
             <div className="tnav">
-              <button className="tnav__btn" type="button" data-t-prev aria-label="Previous review">
+              <button
+                className="tnav__btn"
+                type="button"
+                data-t-prev
+                aria-label="Previous review"
+              >
                 <Icon name="left" />
               </button>
-              <button className="tnav__btn" type="button" data-t-next aria-label="Next review">
+              <button
+                className="tnav__btn"
+                type="button"
+                data-t-next
+                aria-label="Next review"
+              >
                 <Icon name="right" />
               </button>
             </div>
             <p className="tnote">
-              <WaLink className="link" text="Hi TWCEO, I'd like to leave a review of my trade.">
+              <WaLink
+                className="link"
+                text="Hi TWCEO, I'd like to leave a review of my trade."
+              >
                 Traded with us? Leave a review
               </WaLink>
             </p>
@@ -837,9 +1045,11 @@ export default function Home() {
               <summary>What fees does TWCEO charge?</summary>
               <div className="ans">
                 <p>
-                  Crypto deposits are free. Trades and swaps use a real-time rate with no hidden markup, and you see your
-                  exact rate and net payout before you confirm. Crypto withdrawals pay the network fee only. Naira
-                  withdrawals have a flat processing fee, shown before you authorise the transfer. Your first three
+                  Crypto deposits are free. Trades and swaps use a real-time
+                  rate with no hidden markup, and you see your exact rate and
+                  net payout before you confirm. Crypto withdrawals pay the
+                  network fee only. Naira withdrawals have a flat processing
+                  fee, shown before you authorise the transfer. Your first three
                   trades carry zero fees.
                 </p>
               </div>
@@ -848,8 +1058,9 @@ export default function Home() {
               <summary>How long does identity verification take?</summary>
               <div className="ans">
                 <p>
-                  Tier 1 and Tier 2 are instant and automated, usually under 2 minutes. Tier 3 is reviewed by our
-                  compliance team within a few hours to one business day.
+                  Tier 1 and Tier 2 are instant and automated, usually under 2
+                  minutes. Tier 3 is reviewed by our compliance team within a
+                  few hours to one business day.
                 </p>
               </div>
             </details>
@@ -857,8 +1068,10 @@ export default function Home() {
               <summary>How long do deposits and payouts take?</summary>
               <div className="ans">
                 <p>
-                  Crypto deposits credit as soon as the blockchain confirms them, typically 1 to 10 minutes depending on
-                  network traffic. Once a trade completes, most payouts arrive within 60 to 120 seconds.
+                  Crypto deposits credit as soon as the blockchain confirms
+                  them, typically 1 to 10 minutes depending on network traffic.
+                  Once a trade completes, most payouts arrive within 60 to 120
+                  seconds.
                 </p>
               </div>
             </details>
@@ -866,8 +1079,10 @@ export default function Home() {
               <summary>Why must my bank account name match my profile?</summary>
               <div className="ans">
                 <p>
-                  For your security and to prevent third-party fraud, payouts only go to a bank account in the legal
-                  name verified on your profile. Withdrawals to third-party accounts are rejected automatically.
+                  For your security and to prevent third-party fraud, payouts
+                  only go to a bank account in the legal name verified on your
+                  profile. Withdrawals to third-party accounts are rejected
+                  automatically.
                 </p>
               </div>
             </details>
@@ -875,8 +1090,10 @@ export default function Home() {
               <summary>Is trading over WhatsApp secure?</summary>
               <div className="ans">
                 <p>
-                  Yes. Our WhatsApp agent only responds to registered phone numbers linked to your TWCEO account, and
-                  sensitive actions such as payouts and withdrawals need strict confirmation before they happen.
+                  Yes. Our WhatsApp agent only responds to registered phone
+                  numbers linked to your TWCEO account, and sensitive actions
+                  such as payouts and withdrawals need strict confirmation
+                  before they happen.
                 </p>
               </div>
             </details>
@@ -884,8 +1101,8 @@ export default function Home() {
               <summary>Can I swap one crypto for another?</summary>
               <div className="ans">
                 <p>
-                  Yes. Swap directly between supported pairs, for example BTC to USDT, in real time without converting
-                  back to naira first.
+                  Yes. Swap directly between supported pairs, for example BTC to
+                  USDT, in real time without converting back to naira first.
                 </p>
               </div>
             </details>
@@ -894,16 +1111,28 @@ export default function Home() {
               <div className="ans">
                 <p>
                   Yes. On Android, get it from{" "}
-                  <a className="link" href={APP_LINKS.android} target="_blank" rel="noopener">
+                  <a
+                    className="link"
+                    href={APP_LINKS.android}
+                    target="_blank"
+                    rel="noopener"
+                  >
                     Google Play
                   </a>
                   . On iPhone, install it through{" "}
-                  <a className="link" href={APP_LINKS.ios} target="_blank" rel="noopener">
+                  <a
+                    className="link"
+                    href={APP_LINKS.ios}
+                    target="_blank"
+                    rel="noopener"
+                  >
                     Apple TestFlight
                   </a>{" "}
-                  while the App Store listing is in review. After setup, switch on the TWCEO WhatsApp bot from the app
-                  for quick buys and sells at any hour, and turn on privacy mode to hide your trades and show a decoy
-                  balance when someone’s looking over your shoulder.
+                  while the App Store listing is in review. After setup, switch
+                  on the TWCEO WhatsApp bot from the app for quick buys and
+                  sells at any hour, and turn on privacy mode to hide your
+                  trades and show a decoy balance when someone’s looking over
+                  your shoulder.
                 </p>
               </div>
             </details>
